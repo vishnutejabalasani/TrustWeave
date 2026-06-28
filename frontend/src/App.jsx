@@ -176,6 +176,8 @@ const documentHighlights = {
   ]
 };
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
 export default function App() {
   const [scenario, setScenario] = useState('laundering'); // Default scenario
   const [viewMode, setViewMode] = useState('trustweave'); // 'legacy', 'trustweave', or 'strategy'
@@ -397,7 +399,7 @@ export default function App() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    fetch(`http://127.0.0.1:8000/api/v1/analyze/${scenario}`)
+    fetch(`${API_BASE_URL}/api/v1/analyze/${scenario}`)
       .then(res => {
         if (!res.ok) throw new Error('Backend offline or error');
         return res.json();
@@ -433,7 +435,7 @@ export default function App() {
     }
     
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/v1/analyze/uploads", {
+      const response = await fetch(`${API_BASE_URL}/api/v1/analyze/uploads`, {
         method: "POST",
         body: formData,
       });
@@ -448,7 +450,7 @@ export default function App() {
       // Setup polling
       const interval = setInterval(async () => {
         try {
-          const taskRes = await fetch(`http://127.0.0.1:8000/api/v1/task/${taskId}`);
+          const taskRes = await fetch(`${API_BASE_URL}/api/v1/task/${taskId}`);
           if (!taskRes.ok) throw new Error("Error polling task state.");
           const taskData = await taskRes.json();
           
