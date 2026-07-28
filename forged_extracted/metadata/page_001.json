@@ -1,0 +1,164 @@
+{
+  "page_num": 1,
+  "image_width": 800,
+  "image_height": 1100,
+  "created_at": "2026-07-27T17:07:48.760621+00:00",
+  "blocks": [
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_000",
+      "coordinates": {
+        "x1": 36.0,
+        "y1": 41.0,
+        "x2": 232.0,
+        "y2": 97.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.4099774658679962,
+      "reading_order": 1,
+      "text": "GOVERNMENT OF TELANGANA\nREGISTRATION & STAMPS DEPARTMENT\nLAND RECORD MUTATION CERTIFICATE\nMUTATION / PATTA PASSBOOK EXTRACT"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_001",
+      "coordinates": {
+        "x1": 38.0,
+        "y1": 109.0,
+        "x2": 126.0,
+        "y2": 123.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.5395810604095459,
+      "reading_order": 2,
+      "text": "Document Details"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_002",
+      "coordinates": {
+        "x1": 38.0,
+        "y1": 123.0,
+        "x2": 227.0,
+        "y2": 137.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.599959135055542,
+      "reading_order": 3,
+      "text": "Transaction ID / Parcel ID: TS-72-113522"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_003",
+      "coordinates": {
+        "x1": 38.0,
+        "y1": 137.0,
+        "x2": 245.0,
+        "y2": 152.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.5977023839950562,
+      "reading_order": 4,
+      "text": "District / Tehsil Office: Tehsil Office, Amritsar"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_004",
+      "coordinates": {
+        "x1": 38.0,
+        "y1": 151.0,
+        "x2": 234.0,
+        "y2": 166.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6169793009757996,
+      "reading_order": 5,
+      "text": "Registered Property Owner: Vidhi Dhillon"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_005",
+      "coordinates": {
+        "x1": 37.0,
+        "y1": 165.0,
+        "x2": 260.0,
+        "y2": 180.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6269921064376831,
+      "reading_order": 6,
+      "text": "Co-Owner / Declarant Name: Wakeeta Shanker"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_006",
+      "coordinates": {
+        "x1": 37.0,
+        "y1": 193.0,
+        "x2": 146.0,
+        "y2": 208.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.5977997183799744,
+      "reading_order": 7,
+      "text": "Land Parcel Attributes"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_007",
+      "coordinates": {
+        "x1": 38.0,
+        "y1": 207.0,
+        "x2": 176.0,
+        "y2": 222.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6603459715843201,
+      "reading_order": 8,
+      "text": "Survey / Plot Number: 402//2"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_008",
+      "coordinates": {
+        "x1": 39.0,
+        "y1": 222.0,
+        "x2": 172.0,
+        "y2": 235.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6250244975090027,
+      "reading_order": 9,
+      "text": "Parcel Area (Sq. Yards): 5829"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_009",
+      "coordinates": {
+        "x1": 39.0,
+        "y1": 235.0,
+        "x2": 227.0,
+        "y2": 249.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6342336535453796,
+      "reading_order": 10,
+      "text": "Registered Valuation (INR): 14,000,000"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_010",
+      "coordinates": {
+        "x1": 39.0,
+        "y1": 249.0,
+        "x2": 180.0,
+        "y2": 263.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6365365982055664,
+      "reading_order": 11,
+      "text": "Notarization Date: 19/12/2022"
+    },
+    {
+      "block_id": "20260727_d58cd22e-ec3c-4752-b714-a9dabad10ee5_1_block_011",
+      "coordinates": {
+        "x1": 39.0,
+        "y1": 263.0,
+        "x2": 211.0,
+        "y2": 279.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6602951884269714,
+      "reading_order": 12,
+      "text": "Registry Book & Page: Vol 3, Page 108"
+    }
+  ]
+}

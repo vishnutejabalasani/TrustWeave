@@ -205,15 +205,12 @@ def generate_all_mock_data():
     print("\n--- Generating Set 1: Authentic Documents ---")
     
     # 1. Land_Record_A.pdf
-    # Owner: Rohan S., Property ID: 77-B, Date: 2023-05-10
     create_document_land_record_a()
     
     # 2. Salary_Slip.pdf
-    # Employee: Rohan S., Net Pay: 85000, Month: April 2026
     create_document_salary_slip()
     
     # 3. Affidavit.pdf
-    # Declarant: Rohan S., Property ID: 77-B, Income: 85000
     create_document_affidavit()
 
     # ---------------------------------------------------------
@@ -222,7 +219,6 @@ def generate_all_mock_data():
     print("\n--- Generating Set 2: Pixel Forgery ---")
     
     # 4. Salary_Slip_Forged.pdf
-    # Same as Authentic, but Net Pay is changed to 95000
     create_document_salary_slip_forged()
 
     # ---------------------------------------------------------
@@ -231,9 +227,18 @@ def generate_all_mock_data():
     print("\n--- Generating Set 3: Document Laundering ---")
     
     # 5. Land_Record_Forged.pdf
-    # Owner changed to 'Vikram K.', but Property ID remains 77-B.
-    # The linked Affidavit still says 'Rohan S.'
     create_document_land_record_forged()
+
+    # ---------------------------------------------------------
+    # Set 4 (Indian Identity Document Forgeries)
+    # ---------------------------------------------------------
+    print("\n--- Generating Set 4: Indian Identity Forgeries ---")
+    
+    # 6. Aadhaar_Card_Forged.pdf
+    create_document_aadhaar_forged()
+    
+    # 7. PAN_Card_Forged.pdf
+    create_document_pan_forged()
     
     print("\nAll mock PDFs have been successfully generated in the '/mock_data' folder.")
 
@@ -318,45 +323,19 @@ def create_document_affidavit():
 
 
 def create_document_salary_slip_forged():
-    # ---------------------------------------------------------
-    # Set 2 (Pixel Forgery - Layer 1 bypass attempt):
-    # Same as Salary_Slip.pdf, but Net Pay is changed to 95000.
-    #
-    # PIXEL FORGERY / LAYER 1 BYPASS EXPLANATION:
-    # ---------------------------------------------------------
-    # This document represents a visual/pixel forgery attempt where an attacker 
-    # edits the authentic Salary_Slip.pdf to inflate their monthly net pay 
-    # from 85,000 to 95,000. 
-    #
-    # To a human bank officer or a simple optical reader, the template layout, 
-    # fonts, backgrounds, alignment, and digital verification seal look 
-    # perfectly identical to the authentic document. 
-    #
-    # However, in Python/ReportLab (and in real PDF editing/forgery tools), 
-    # changing the number string from '85,000.00' to '95,000.00' alters:
-    #   1. The underlying compressed stream bytes for the text layout.
-    #   2. The font glyph metrics and character positioning in the content stream.
-    #   3. The overall file size and byte length.
-    #
-    # Consequently:
-    #   - The cryptographic SHA-256 / MD5 hash of the PDF byte streams will differ.
-    #   - A pixel-level rendering grid canvas check will expose localized differences 
-    #     in the exact coordinates of the digits, breaking pixel-hash checks.
-    # ---------------------------------------------------------
-    
     title = "APEX GLOBAL SOLUTIONS INC."
     subtitle = "EMPLOYEE MONTHLY PAYSLIP / EARNINGS STATEMENT"
-    doc_id = "AGS-202604-897" # Same ID as authentic Salary_Slip
+    doc_id = "AGS-202604-897"
     fields = [
         ("Employee Full Name", "Rohan S."),
         ("Employee Corporate ID", "AGS-98745"),
         ("Department / Designation", "Senior Software Architect - Platform Engineering"),
         ("Pay Period / Month", "April 2026"),
-        ("Base / Basic Salary", "Rs. 80,000.00"),  # Changed from 70,000 to reach 95,000 net pay
+        ("Base / Basic Salary", "Rs. 80,000.00"),
         ("House Rent Allowance (HRA)", "Rs. 10,000.00"),
         ("Special & Conveyance Allowance", "Rs. 5,000.00"),
         ("Gross Deductions (Tax / PF)", "Rs. 0.00 (Standard Exemptions Applied)"),
-        ("Net Pay Disbursed", "Rs. 95,000.00"),     # Changed from 85,000.00 to 95,000.00
+        ("Net Pay Disbursed", "Rs. 95,000.00"),
         ("Disbursement Bank Account", "HDFC Bank - A/C *******1234"),
     ]
     build_pdf_template(
@@ -366,47 +345,18 @@ def create_document_salary_slip_forged():
         doc_id=doc_id,
         fields=fields,
         primary_color=COLOR_PRIMARY_CORP,
-        stamp_text="APEX GLOBAL HR PAYROLL SERVICES", # Copied stamp text
+        stamp_text="APEX GLOBAL HR PAYROLL SERVICES",
         note_text="This is an electronically generated pay record and requires no physical signature. Verified with Apex Global ERP."
     )
 
 
 def create_document_land_record_forged():
-    # ---------------------------------------------------------
-    # Set 3 (Document Laundering - Layer 2 bypass attempt):
-    # Owner changed to 'Vikram K.', but Property ID remains 77-B.
-    #
-    # DOCUMENT LAUNDERING / LAYER 2 BYPASS EXPLANATION:
-    # ---------------------------------------------------------
-    # This document demonstrates "Document Laundering" or a multi-document 
-    # semantic contradiction. Here, the attacker has created a valid, 
-    # professionally-structured Land_Record PDF where the owner is listed 
-    # as 'Vikram K.', but the Property ID remains '77-B'.
-    #
-    # At Layer 1 (Metadata, signature validation, byte structure, and pixel hash):
-    #   - Land_Record_Forged.pdf itself is perfectly valid and self-consistent.
-    #   - It is generated fresh, so it doesn't have obvious pixel artifacts or edit history.
-    #
-    # At Layer 2 (Cross-Document Tamper Graph Verification):
-    #   - The loan application relies on a package: [Land Record, Salary Slip, Affidavit].
-    #   - The Affidavit.pdf (which is verified authentic under Declarant: Rohan S.) 
-    #     explicitly asserts that "Property ID 77-B" belongs to Rohan S.
-    #   - The Land_Record_Forged.pdf claims that "Property ID 77-B" belongs to Vikram K.
-    #
-    # TrustWeave's Layer 2 Tamper Graph will construct a relationship:
-    #   Node(Document: Land_Record_Forged) -[:CLAIMS_OWNERSHIP]-> Node(Entity: Vikram K., Property: 77-B)
-    #   Node(Document: Affidavit)           -[:CLAIMS_OWNERSHIP]-> Node(Entity: Rohan S., Property: 77-B)
-    #
-    # This exposes a severe graph conflict (Contradiction: Multiple entities claiming 
-    # sole ownership of Property ID 77-B), thereby stopping the Layer 2 bypass attempt.
-    # ---------------------------------------------------------
-    
     title = "LAND REVENUE DEPARTMENT"
     subtitle = "CERTIFICATE OF STATE LAND TITLE RECORD"
-    doc_id = "LRD-2023-TX77B-09" # Keeps original record ID structure
+    doc_id = "LRD-2023-TX77B-09"
     fields = [
-        ("Registered Owner Name", "Vikram K."),     # Changed from "Rohan S." to "Vikram K."
-        ("Property Identifier (PID)", "77-B"),       # Remains 77-B (Creates the cross-doc contradiction with Affidavit)
+        ("Registered Owner Name", "Vikram K."),
+        ("Property Identifier (PID)", "77-B"),
         ("Survey Plot / Sector Number", "Plot 42, Block C, Sector 12, Green Hills"),
         ("Property Dimensions", "2400 Sq. Ft. (Residential)"),
         ("Date of Original Registration", "2023-05-10"),
@@ -423,6 +373,55 @@ def create_document_land_record_forged():
         primary_color=COLOR_PRIMARY_GOVT,
         stamp_text="GOVERNMENT OF KARNATAKA LAND RECORDS REGISTRY",
         note_text="This certificate constitutes conclusive legal proof of land title registered under the Land Title Act."
+    )
+
+
+def create_document_aadhaar_forged():
+    title = "UNIQUE IDENTIFICATION AUTHORITY OF INDIA"
+    subtitle = "GOVERNMENT OF INDIA - AADHAAR CARD"
+    doc_id = "UIDAI-1234-5678-9012"
+    fields = [
+        ("Holder Name", "Rohan S."),
+        ("Aadhaar UID", "1234 5678 9012"),
+        ("DOB", "12/08/1995"),
+        ("Gender", "Male"),
+        ("Address", "Plot 42, Block C, Sector 12, Green Hills"),
+        ("Issuing Authority", "Government of India"),
+        ("Secure QR Code Status", "Signature Mismatch"),
+    ]
+    build_pdf_template(
+        filename="Aadhaar_Card_Forged.pdf",
+        title=title,
+        subtitle=subtitle,
+        doc_id=doc_id,
+        fields=fields,
+        primary_color=COLOR_PRIMARY_GOVT,
+        stamp_text="UIDAI SECURE SIGNATURE SEAL",
+        note_text="Aadhaar is a proof of identity, not of citizenship. Generated for TrustWeave security validation demo."
+    )
+
+
+def create_document_pan_forged():
+    title = "INCOME TAX DEPARTMENT"
+    subtitle = "GOVERNMENT OF INDIA - PERMANENT ACCOUNT NUMBER"
+    doc_id = "NSDL-PAN-ABCDE1234B"
+    fields = [
+        ("Holder Name", "Rohan S."),
+        ("Father Name", "Suresh S."),
+        ("PAN Number", "ABCDE1234B"),
+        ("DOB", "12/08/1995"),
+        ("Issuing Authority", "Income Tax Department"),
+        ("Signature Verification", "Noise Profile Mismatch"),
+    ]
+    build_pdf_template(
+        filename="PAN_Card_Forged.pdf",
+        title=title,
+        subtitle=subtitle,
+        doc_id=doc_id,
+        fields=fields,
+        primary_color=COLOR_PRIMARY_GOVT,
+        stamp_text="NSDL PAN SIGNATURE BLOCK",
+        note_text="This card is the property of the Income Tax Department. Generated for TrustWeave security validation demo."
     )
 
 

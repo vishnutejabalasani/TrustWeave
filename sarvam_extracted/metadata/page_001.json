@@ -1,0 +1,99 @@
+{
+  "page_num": 1,
+  "image_width": 2550,
+  "image_height": 3300,
+  "created_at": "2026-07-27T12:38:17.540864+00:00",
+  "blocks": [
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_000",
+      "coordinates": {
+        "x1": 242.0,
+        "y1": 337.0,
+        "x2": 1388.0,
+        "y2": 474.0
+      },
+      "layout_tag": "image-caption",
+      "confidence": 0.5124967098236084,
+      "reading_order": 1,
+      "text": "LAND REVENUE DEPARTMENT\nCERTIFICATE OF STATE LAND TITLE RECORD"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_001",
+      "coordinates": {
+        "x1": 1725.0,
+        "y1": 329.0,
+        "x2": 2305.0,
+        "y2": 373.0
+      },
+      "layout_tag": "header",
+      "confidence": 0.5063678026199341,
+      "reading_order": 2,
+      "text": "DOCUMENT ID: LRD-2023-TX77B-09"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_002",
+      "coordinates": {
+        "x1": 1830.0,
+        "y1": 418.0,
+        "x2": 2306.0,
+        "y2": 463.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.716383159160614,
+      "reading_order": 3,
+      "text": "TRUSTWEAVE SECURE DOC"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_003",
+      "coordinates": {
+        "x1": 222.0,
+        "y1": 513.0,
+        "x2": 2323.0,
+        "y2": 1708.0
+      },
+      "layout_tag": "table",
+      "confidence": 0.9662743210792542,
+      "reading_order": 4,
+      "text": "<table>\n<thead>\n<tr>\n<th>RECORD COMPONENT</th>\n<th>VERIFIED DATA / DETAILS</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Registered Owner Name</td>\n<td>Rohan S.</td>\n</tr>\n<tr>\n<td>Property Identifier (PID)</td>\n<td>77-B</td>\n</tr>\n<tr>\n<td>Survey Plot / Sector Number</td>\n<td>Plot 42, Block C, Sector 12, Green Hills</td>\n</tr>\n<tr>\n<td>Property Dimensions</td>\n<td>2400 Sq. Ft. (Residential)</td>\n</tr>\n<tr>\n<td>Date of Original Registration</td>\n<td>2023-05-10</td>\n</tr>\n<tr>\n<td>Assessed Value</td>\n<td>Rs. 1,25,00,000/-</td>\n</tr>\n<tr>\n<td>Issuing Land Registrar Office</td>\n<td>Registrar Office Bangalore East - Sub-District 4</td>\n</tr>\n<tr>\n<td>Tax Assessment Status</td>\n<td>Fully Paid / No Outstanding Dues</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_004",
+      "coordinates": {
+        "x1": 730.0,
+        "y1": 1836.0,
+        "x2": 1221.0,
+        "y2": 1883.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.6214805841445923,
+      "reading_order": 5,
+      "text": "DIGITAL VERIFICATION SEAL"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_005",
+      "coordinates": {
+        "x1": 729.0,
+        "y1": 1926.0,
+        "x2": 1717.0,
+        "y2": 2070.0
+      },
+      "layout_tag": "paragraph",
+      "confidence": 0.8396036624908447,
+      "reading_order": 6,
+      "text": "GOVERNMENT OF KARNATAKA LAND RECORDS REGISTRY\nStatus: VALID INTEGRITY KEY\nHash Verification: PASS (LAYER-1 OK)"
+    },
+    {
+      "block_id": "20260727_61ebaac6-ea96-465e-a3a0-0d2e085d1ed9_1_block_006",
+      "coordinates": {
+        "x1": 244.0,
+        "y1": 2169.0,
+        "x2": 2221.0,
+        "y2": 2256.0
+      },
+      "layout_tag": "footer",
+      "confidence": 0.5090488195419312,
+      "reading_order": 7,
+      "text": "This certificate constitutes conclusive legal proof of land title registered under the Land Title Act. CONFIDENTIAL • Generated for TrustWeave\nsecurity validation demo. Any unauthorized alterations are detectable by the integrity engine."
+    }
+  ]
+}

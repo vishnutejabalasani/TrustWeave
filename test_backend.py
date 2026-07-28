@@ -26,7 +26,7 @@ def run_tests():
     )
     
     print("Starting FastAPI/Uvicorn server...")
-    time.sleep(5.0)  # Wait for uvicorn to fully bind and initialize
+    time.sleep(10.0)  # Wait for uvicorn to fully bind and initialize
     
     if server_process.poll() is not None:
         print("Error: Server failed to start. Please check the logs above.")
@@ -109,6 +109,28 @@ def run_tests():
         assert res_laundering_graph['status'] == "TAMPERED"
         assert len(res_laundering_graph['broken_relations']) > 0
         print("-> Layer 2 checks PASSED! Correctly broke correlation edge between Land Record and Affidavit owners.")
+
+        # ---------------------------------------------------------
+        # TEST 5: GET /api/v1/analyze/aadhaar_forgery
+        # ---------------------------------------------------------
+        print("\n--- TEST 5: GET /api/v1/analyze/aadhaar_forgery ---")
+        res_aadhaar_graph = get_json("http://127.0.0.1:8000/api/v1/analyze/aadhaar_forgery")
+        print(f"Status: {res_aadhaar_graph['status']}")
+        print(f"Layer 1 Match: {res_aadhaar_graph['layer1_verification']['match_percentage']}%")
+        print(f"Reason: {res_aadhaar_graph['flagged_reason']}")
+        assert res_aadhaar_graph['status'] == "TAMPERED"
+        print("-> Scenario 4: Aadhaar Forgery checks PASSED!")
+
+        # ---------------------------------------------------------
+        # TEST 6: GET /api/v1/analyze/pan_forgery
+        # ---------------------------------------------------------
+        print("\n--- TEST 6: GET /api/v1/analyze/pan_forgery ---")
+        res_pan_graph = get_json("http://127.0.0.1:8000/api/v1/analyze/pan_forgery")
+        print(f"Status: {res_pan_graph['status']}")
+        print(f"Layer 1 Match: {res_pan_graph['layer1_verification']['match_percentage']}%")
+        print(f"Reason: {res_pan_graph['flagged_reason']}")
+        assert res_pan_graph['status'] == "TAMPERED"
+        print("-> Scenario 5: PAN Forgery checks PASSED!")
 
         print("\n==================================================")
         print("ALL TESTS PASSED SUCCESSFULLY!")

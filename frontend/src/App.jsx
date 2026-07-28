@@ -119,6 +119,88 @@ const anomaliesData = {
       relatedEvents: [1],
       impact: 'None'
     }
+  ],
+  aadhaar_forgery: [
+    {
+      id: 'qr_code',
+      field: 'SECURE QR CODE',
+      status: 'suspicious',
+      issue: 'QR Code Signature Verification Failure',
+      confidence: '98%',
+      type: 'Cryptographic Mismatch',
+      riskContribution: '+40%',
+      whyFlagged: 'Aadhaar secure QR code digital signature does not match the UIDAI public registry keys, proving data alteration or QR spoofing.',
+      relatedEntities: ['doc_aadhaar_card', 'conflict_aadhaar_qr'],
+      relatedEvents: [3],
+      impact: 'Critical'
+    },
+    {
+      id: 'photo_replace',
+      field: 'HOLDER PHOTO',
+      status: 'suspicious',
+      issue: 'Photo ELA Contrast Variance',
+      confidence: '95%',
+      type: 'Face Swap / Replacement',
+      riskContribution: '+35%',
+      whyFlagged: 'Error Level Analysis isolates visual double-saving boundary contrast spikes around the photo frame, validating photo-replacement/swap.',
+      relatedEntities: ['doc_aadhaar_card', 'conflict_aadhaar_qr'],
+      relatedEvents: [4],
+      impact: 'Critical'
+    },
+    {
+      id: 'verhoeff',
+      field: 'AADHAAR UID FORMAT',
+      status: 'verified',
+      issue: 'Verhoeff Checksum Valid',
+      confidence: '99%',
+      type: 'Format Check',
+      riskContribution: '0%',
+      whyFlagged: 'The 12-digit printed UID matches the Verhoeff checksum algorithm.',
+      relatedEntities: ['ent_uid'],
+      relatedEvents: [2],
+      impact: 'None'
+    }
+  ],
+  pan_forgery: [
+    {
+      id: 'signature',
+      field: 'SIGNATURE BLOCK',
+      status: 'suspicious',
+      issue: 'Signature Region Noise Profile Mismatch',
+      confidence: '95%',
+      type: 'Signature Overlay',
+      riskContribution: '+25%',
+      whyFlagged: 'Visual noise texture profile in the signature area contradicts the surrounding substrate paper card texture, showing a copy-paste overlay.',
+      relatedEntities: ['doc_pan_card', 'conflict_pan_signature'],
+      relatedEvents: [4],
+      impact: 'High'
+    },
+    {
+      id: 'kerning',
+      field: 'HOLDER NAME FONT',
+      status: 'suspicious',
+      issue: 'Font Baseline / Kerning Alignment Shift',
+      confidence: '92%',
+      type: 'OCR Baseline Shift',
+      riskContribution: '+15%',
+      whyFlagged: 'OCR alignment analysis detects character vertical offsets of 1.2pt in the name block, verifying character manipulation.',
+      relatedEntities: ['doc_pan_card', 'conflict_pan_signature'],
+      relatedEvents: [3],
+      impact: 'Medium'
+    },
+    {
+      id: 'pan_regex',
+      field: 'PAN FORMAT REGEX',
+      status: 'verified',
+      issue: 'Format Regex Valid',
+      confidence: '99%',
+      type: 'Regex Match',
+      riskContribution: '0%',
+      whyFlagged: 'Alphanumeric PAN structure conforms to NSDL syntax rules.',
+      relatedEntities: ['ent_pan'],
+      relatedEvents: [2],
+      impact: 'None'
+    }
   ]
 };
 
@@ -142,6 +224,20 @@ const timelineEvents = {
     { id: 4, step: 3, date: "2026-06-15", title: "Entity Conflict Detected", details: "Land registry owner Vikram K. contradicts affidavit Rohan S.", risk: "Critical", color: "red", confidence: "98%", ref: "E2", hash: "0xCONF" },
     { id: 5, step: 3, date: "2026-06-15", title: "Fraud Risk Elevated", details: "System locks transaction for suspected laundering", risk: "High", color: "red", confidence: "95%" },
     { id: 6, step: 4, date: "2026-06-15", title: "AI Decision Generated", details: "Case flagged for rejection and escalation", risk: "Critical", color: "red", confidence: "98%" }
+  ],
+  aadhaar_forgery: [
+    { id: 1, step: 1, date: "2026-06-12", title: "Document Scan Ingested", details: "Aadhaar Card copy uploaded to system", risk: "Low", color: "green", confidence: "99%" },
+    { id: 2, step: 2, date: "2026-06-15", title: "Checksum Match", details: "12-digit Aadhaar UID matches Verhoeff constraints", risk: "Low", color: "green", confidence: "99%" },
+    { id: 3, step: 3, date: "2026-06-15", title: "QR Key Validation Failed", details: "Secure QR code signature fails validation check", risk: "Critical", color: "red", confidence: "98%", ref: "E1", hash: "0xQR_FAIL" },
+    { id: 4, step: 3, date: "2026-06-15", title: "Photo ELA Mismatch", details: "High compression artifact localized around holder photo", risk: "Critical", color: "red", confidence: "95%", ref: "E2", hash: "0xELA_VAR" },
+    { id: 5, step: 4, date: "2026-06-15", title: "AI Decision Generated", details: "Authentication rejected; document flagged as forged", risk: "Critical", color: "red", confidence: "98%" }
+  ],
+  pan_forgery: [
+    { id: 1, step: 1, date: "2026-06-12", title: "Document Scan Ingested", details: "Permanent Account Number scan uploaded", risk: "Low", color: "green", confidence: "99%" },
+    { id: 2, step: 2, date: "2026-06-15", title: "Format Validation", details: "PAN structure matches official NSDL regex", risk: "Low", color: "green", confidence: "99%" },
+    { id: 3, step: 3, date: "2026-06-15", title: "Baseline Kerning Drift", details: "Font character spacing offset of 1.2pt detected in Name", risk: "Medium", color: "amber", confidence: "92%", ref: "E3", hash: "0xFNT_SFT" },
+    { id: 4, step: 3, date: "2026-06-15", title: "Signature Noise Discrepancy", details: "Texture profile check highlights localized noise mismatch", risk: "Critical", color: "red", confidence: "95%", ref: "E4", hash: "0xSIG_NS" },
+    { id: 5, step: 4, date: "2026-06-15", title: "AI Decision Generated", details: "Authentication rejected; document content altered", risk: "Critical", color: "red", confidence: "95%" }
   ]
 };
 
@@ -149,11 +245,17 @@ const entityDetails = {
   doc_land_record: { type: 'Document', risk: 'High', riskScore: '95%', docs: 'Land Title Deed', confidence: '99%', findings: 'Verified state registry seal and layout integrity, but contradicted by affidavit.' },
   doc_salary_slip: { type: 'Document', risk: 'Medium', riskScore: '92%', docs: 'Salary Slip', confidence: '92%', findings: 'Font table checksum mismatch (0xF73A).' },
   doc_affidavit: { type: 'Document', risk: 'Low', riskScore: '15%', docs: 'Affidavit', confidence: '99%', findings: 'Signed and notarized sole ownership affidavit.' },
+  doc_aadhaar_card: { type: 'Document', risk: 'Critical', riskScore: '98%', docs: 'Aadhaar Card', confidence: '98%', findings: 'Aadhaar QR signature validation failed; ELA photo mismatch detected.' },
+  doc_pan_card: { type: 'Document', risk: 'High', riskScore: '95%', docs: 'PAN Card', confidence: '95%', findings: 'PAN signature noise profile mismatch; font alignment shift on name.' },
   ent_owner: { type: 'Applicant', risk: 'Medium', riskScore: '45%', docs: 'Affidavit, Salary Slip', confidence: '99%', findings: 'Applicant Rohan S. claims ownership contradicting land deed.' },
   ent_property: { type: 'Property', risk: 'High', riskScore: '95%', docs: 'Land Title Deed', confidence: '95%', findings: 'Plot 77-B. Identified in multiple concurrent loan drafts.' },
   ent_vikram: { type: 'Deed Owner', risk: 'High', riskScore: '98%', docs: 'Land Title Deed', confidence: '98%', findings: 'Registered owner Vikram K. is not the loan applicant.' },
+  ent_uid: { type: 'Aadhaar UID', risk: 'Low', riskScore: '10%', docs: 'Aadhaar Card', confidence: '99%', findings: 'Printed 12-digit number passes Verhoeff checksum.' },
+  ent_pan: { type: 'PAN Number', risk: 'Low', riskScore: '10%', docs: 'PAN Card', confidence: '99%', findings: 'Structure matches official format rule.' },
   conflict_clash: { type: 'Conflict Alert', risk: 'Critical', riskScore: '98%', docs: 'Land Title Deed, Affidavit', confidence: '98%', findings: 'Ownership clash between applicant Rohan S. and deed owner Vikram K.' },
   conflict_financial: { type: 'Conflict Alert', risk: 'Critical', riskScore: '98%', docs: 'Salary Slip', confidence: '98%', findings: 'Base pay Rs. 80,000 altered to Net Pay Rs. 95,000.' },
+  conflict_aadhaar_qr: { type: 'Conflict Alert', risk: 'Critical', riskScore: '98%', docs: 'Aadhaar Card', confidence: '98%', findings: 'Secure QR signature registry mismatch.' },
+  conflict_pan_signature: { type: 'Conflict Alert', risk: 'Critical', riskScore: '95%', docs: 'PAN Card', confidence: '95%', findings: 'Signature block noise profile variance.' },
   ent_bank: { type: 'Bank Account', risk: 'High', riskScore: '90%', docs: 'Salary Slip', confidence: '99%', findings: 'Disbursement target HDFC account shows high activity velocity.' },
   ent_tx: { type: 'Transaction', risk: 'High', riskScore: '90%', docs: 'Disbursement Ledger', confidence: '99%', findings: 'Rs. 95,000 disbursement flagged and locked by ledger rules.' },
   ent_company: { type: 'Linked Corporate', risk: 'Low', riskScore: '5%', docs: 'Salary Slip', confidence: '99%', findings: 'Apex Global Solutions verified as active corporate registry member.' }
@@ -173,6 +275,16 @@ const documentHighlights = {
   authentic: [
     { id: 'net_amount', top: '51%', left: '4%', width: '92%', height: '14%', status: 'verified', label: 'Verified Net Amount', type: 'Database Match' },
     { id: 'base_payout', top: '40%', left: '4%', width: '92%', height: '10%', status: 'verified', label: 'Verified Base Payout', type: 'Database Match' }
+  ],
+  aadhaar_forgery: [
+    { id: 'photo', top: '18%', left: '5%', width: '22%', height: '24%', status: 'suspicious', label: 'Tampered Photo Region (55% match)', type: 'Face Swap' },
+    { id: 'qr_code', top: '54%', left: '68%', width: '26%', height: '26%', status: 'suspicious', label: 'QR Signature Failure', type: 'Cryptographic Mismatch' },
+    { id: 'uid_number', top: '80%', left: '8%', width: '48%', height: '6%', status: 'verified', label: 'Verified Verhoeff Format', type: 'Format Check' }
+  ],
+  pan_forgery: [
+    { id: 'pan_number', top: '42%', left: '38%', width: '48%', height: '8%', status: 'uncertain', label: 'Kerning Shift Detected', type: 'Baseline Shift' },
+    { id: 'signature', top: '68%', left: '6%', width: '38%', height: '12%', status: 'suspicious', label: 'Signature Noise Mismatch', type: 'Noise Profile Alert' },
+    { id: 'photo', top: '18%', left: '68%', width: '22%', height: '26%', status: 'uncertain', label: 'Double-Border Artifact', type: 'Photo Overlay' }
   ]
 };
 
@@ -243,6 +355,22 @@ export default function App() {
         setSelectedNodeId('ent_property');
         setSelectedTimelineEventId(2);
       }
+    } else if (scenario === 'aadhaar_forgery') {
+      if (anomalyId === 'qr_code') {
+        setSelectedNodeId('conflict_aadhaar_qr');
+        setSelectedTimelineEventId(3);
+      } else if (anomalyId === 'photo_replace') {
+        setSelectedNodeId('doc_aadhaar_card');
+        setSelectedTimelineEventId(4);
+      }
+    } else if (scenario === 'pan_forgery') {
+      if (anomalyId === 'signature') {
+        setSelectedNodeId('conflict_pan_signature');
+        setSelectedTimelineEventId(4);
+      } else if (anomalyId === 'kerning') {
+        setSelectedNodeId('doc_pan_card');
+        setSelectedTimelineEventId(3);
+      }
     }
   };
 
@@ -264,6 +392,22 @@ export default function App() {
       } else if (node.id === 'ent_property') {
         relatedAnomaly = 'property_id';
         setSelectedTimelineEventId(2);
+      }
+    } else if (scenario === 'aadhaar_forgery') {
+      if (node.id === 'conflict_aadhaar_qr') {
+        relatedAnomaly = 'qr_code';
+        setSelectedTimelineEventId(3);
+      } else if (node.id === 'doc_aadhaar_card') {
+        relatedAnomaly = 'photo_replace';
+        setSelectedTimelineEventId(4);
+      }
+    } else if (scenario === 'pan_forgery') {
+      if (node.id === 'conflict_pan_signature') {
+        relatedAnomaly = 'signature';
+        setSelectedTimelineEventId(4);
+      } else if (node.id === 'doc_pan_card') {
+        relatedAnomaly = 'kerning';
+        setSelectedTimelineEventId(3);
       }
     }
     setSelectedAnomalyId(relatedAnomaly);
@@ -288,6 +432,22 @@ export default function App() {
       } else if (eventId === 2) {
         setSelectedAnomalyId('property_id');
         setSelectedNodeId('ent_property');
+      }
+    } else if (scenario === 'aadhaar_forgery') {
+      if (eventId === 3) {
+        setSelectedAnomalyId('qr_code');
+        setSelectedNodeId('conflict_aadhaar_qr');
+      } else if (eventId === 4) {
+        setSelectedAnomalyId('photo_replace');
+        setSelectedNodeId('doc_aadhaar_card');
+      }
+    } else if (scenario === 'pan_forgery') {
+      if (eventId === 4) {
+        setSelectedAnomalyId('signature');
+        setSelectedNodeId('conflict_pan_signature');
+      } else if (eventId === 3) {
+        setSelectedAnomalyId('kerning');
+        setSelectedNodeId('doc_pan_card');
       }
     }
   };
@@ -385,6 +545,36 @@ export default function App() {
       { source: 'doc_affidavit', target: 'conflict_financial', label: 'mismatch_val', color: '#ef4444', val: 2.5 },
       { source: 'ent_owner', target: 'ent_bank', label: 'linked_account', color: '#cbd5e1', val: 1.5 },
       { source: 'ent_bank', target: 'ent_tx', label: 'clear_tx', color: '#cbd5e1', val: 1.5 }
+    ]
+  });
+
+  const getAadhaarForgeryGraph = () => ({
+    nodes: [
+      { id: 'doc_aadhaar_card', label: 'Aadhaar Card', type: 'Document', color: '#ef4444', fx: -160, fy: 30 },
+      { id: 'ent_owner', label: 'Rohan S. (Applicant)', type: 'Applicant', color: '#6366f1', fx: 20, fy: 30 },
+      { id: 'ent_uid', label: 'UID 1234-5678-9012', type: 'Aadhaar UID', color: '#334155', fx: 160, fy: 30 },
+      { id: 'conflict_aadhaar_qr', label: 'QR SIG FAILURE', type: 'Conflict Alert', color: '#ef4444', fx: 20, fy: 110 }
+    ],
+    links: [
+      { source: 'doc_aadhaar_card', target: 'ent_owner', label: 'asserts_identity', color: '#cbd5e1', val: 1.5 },
+      { source: 'doc_aadhaar_card', target: 'ent_uid', label: 'asserts_uid', color: '#cbd5e1', val: 1.5 },
+      { source: 'doc_aadhaar_card', target: 'conflict_aadhaar_qr', label: 'fails_signature', color: '#ef4444', val: 2.5 },
+      { source: 'ent_owner', target: 'conflict_aadhaar_qr', label: 'invalidated_by', color: '#ef4444', val: 2.0 }
+    ]
+  });
+
+  const getPanForgeryGraph = () => ({
+    nodes: [
+      { id: 'doc_pan_card', label: 'PAN Card', type: 'Document', color: '#ef4444', fx: -160, fy: 30 },
+      { id: 'ent_owner', label: 'Rohan S. (Applicant)', type: 'Applicant', color: '#6366f1', fx: 20, fy: 30 },
+      { id: 'ent_pan', label: 'PAN ABCDE1234B', type: 'PAN Number', color: '#334155', fx: 160, fy: 30 },
+      { id: 'conflict_pan_signature', label: 'SIGNATURE NOISE', type: 'Conflict Alert', color: '#ef4444', fx: 20, fy: 110 }
+    ],
+    links: [
+      { source: 'doc_pan_card', target: 'ent_owner', label: 'asserts_identity', color: '#cbd5e1', val: 1.5 },
+      { source: 'doc_pan_card', target: 'ent_pan', label: 'asserts_pan', color: '#cbd5e1', val: 1.5 },
+      { source: 'doc_pan_card', target: 'conflict_pan_signature', label: 'fails_noise_check', color: '#ef4444', val: 2.5 },
+      { source: 'ent_owner', target: 'conflict_pan_signature', label: 'invalidated_by', color: '#ef4444', val: 2.0 }
     ]
   });
 
@@ -504,6 +694,12 @@ export default function App() {
     } else if (scen === 'laundering') {
       setGraphData(getLaunderingGraph());
       setGraphAlert(true);
+    } else if (scen === 'aadhaar_forgery') {
+      setGraphData(getAadhaarForgeryGraph());
+      setGraphAlert(true);
+    } else if (scen === 'pan_forgery') {
+      setGraphData(getPanForgeryGraph());
+      setGraphAlert(true);
     } else {
       setGraphData(getPixelForgeryGraph());
       setGraphAlert(false);
@@ -546,6 +742,8 @@ export default function App() {
     }
     if (scenario === 'authentic') return 0.2;
     if (scenario === 'pixel_forgery') return 98.4;
+    if (scenario === 'aadhaar_forgery') return 95.5;
+    if (scenario === 'pan_forgery') return 96.0;
     return 94.8;
   };
 
@@ -864,6 +1062,34 @@ export default function App() {
               }`}
             >
               3. Laundering (L2)
+            </button>
+            <button 
+              onClick={() => {
+                setTimelineStep(null);
+                setIsPlaying(false);
+                setScenario('aadhaar_forgery');
+              }}
+              className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
+                scenario === 'aadhaar_forgery' && timelineStep === null 
+                  ? 'bg-white text-slate-900 shadow-sm font-semibold' 
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              4. Aadhaar Forgery
+            </button>
+            <button 
+              onClick={() => {
+                setTimelineStep(null);
+                setIsPlaying(false);
+                setScenario('pan_forgery');
+              }}
+              className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${
+                scenario === 'pan_forgery' && timelineStep === null 
+                  ? 'bg-white text-slate-900 shadow-sm font-semibold' 
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              5. PAN Forgery
             </button>
           </div>
 
@@ -1293,228 +1519,325 @@ export default function App() {
           {/* Canvas Review desk */}
           <div className="flex flex-1 gap-4 overflow-hidden min-h-[460px]">
             
-            {/* PDF desk */}
-            <div className="flex-1 bg-slate-200 border border-slate-300 rounded-xl overflow-auto p-4 flex items-start justify-center relative shadow-inner">
-              
-              <div 
-                className="w-full max-w-[380px] bg-white border border-slate-300 rounded shadow-md relative transition-transform duration-200 aspect-[1/1.4] p-5 flex flex-col justify-between overflow-hidden"
-                style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'top center' }}
-              >
-                {/* Scanner visual laser scan line */}
-                <div className="absolute inset-x-0 h-[1.5px] bg-indigo-500/30 shadow shadow-indigo-500/50 top-1/4 animate-[scan_7s_infinite_ease-in-out] pointer-events-none" />
-
-                {/* OCR overlay blocks */}
-                {ocrOverlay && (
-                  <div className="absolute inset-0 pointer-events-none z-10">
-                    {/* Header Block */}
-                    <div className="absolute top-[4%] left-[4%] w-[92%] h-[12%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
-                      <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: HEADER (99.2%)</span>
-                    </div>
-                    {/* Metadata Block */}
-                    <div className="absolute top-[20%] left-[4%] w-[92%] h-[30%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
-                      <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: METADATA (98.9%)</span>
-                    </div>
-                    {/* Financial Values Block */}
-                    <div className="absolute top-[52%] left-[4%] w-[92%] h-[20%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
-                      <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: METRICS (99.5%)</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* INTERACTIVE DOCUMENT ANOMALY HIGHLIGHTS (Feature 3) */}
-                {anomalyHighlight && documentHighlights[scenario]?.map(highlight => {
-                  const isSelected = selectedAnomalyId === highlight.id;
-                  
-                  return (
-                    <div 
-                      key={highlight.id}
-                      onClick={() => handleAnomalyClick(highlight.id)}
-                      className={`absolute border-2 cursor-pointer z-20 group transition-all duration-300 ${
-                        highlight.status === 'suspicious' ? 'border-red-500 bg-red-50/15 hover:bg-red-50/25 animate-pulse' :
-                        highlight.status === 'uncertain' ? 'border-amber-500 bg-amber-50/15 hover:bg-amber-50/25' : 'border-emerald-500 bg-emerald-50/10 hover:bg-emerald-50/20'
-                      } ${isSelected ? 'ring-2 ring-indigo-500 border-solid shadow-md scale-[1.02]' : 'border-dashed'}`}
-                      style={{
-                        top: highlight.top,
-                        left: highlight.left,
-                        width: highlight.width,
-                        height: highlight.height
-                      }}
-                    >
-                      {/* Badge identifier */}
-                      <div className={`absolute -top-3 right-1 text-[6px] font-mono font-bold px-1 py-0.1 rounded uppercase text-white ${
-                        highlight.status === 'suspicious' ? 'bg-red-650' :
-                        highlight.status === 'uncertain' ? 'bg-amber-600' : 'bg-emerald-600'
-                      }`}>
-                        {highlight.type}
-                      </div>
-                      
-                      {/* Tooltip on hover */}
-                      <div className="absolute left-1/2 bottom-[105%] transform -translate-x-1/2 bg-slate-900 text-white text-[7px] font-mono rounded px-1.5 py-0.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow border border-slate-800">
-                        {highlight.label}
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {/* Forensic Evidence Badges Overlay */}
-                {evidenceOverlay && scenario === 'pixel_forgery' && (
-                  <>
-                    <div 
-                      onClick={() => handleAnomalyClick('net_amount')}
-                      className={`absolute top-[52%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
-                        selectedAnomalyId === 'net_amount' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-red-650'
-                      }`}
-                    >
-                      E1
-                    </div>
-                    <div 
-                      onClick={() => handleAnomalyClick('font_hash')}
-                      className={`absolute top-[88%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
-                        selectedAnomalyId === 'font_hash' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-amber-650'
-                      }`}
-                    >
-                      E3
-                    </div>
-                  </>
-                )}
-                {evidenceOverlay && scenario === 'laundering' && (
-                  <>
-                    <div 
-                      onClick={() => handleAnomalyClick('registered_owner')}
-                      className={`absolute top-[28%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
-                        selectedAnomalyId === 'registered_owner' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-amber-650'
-                      }`}
-                    >
-                      E2
-                    </div>
-                  </>
-                )}
-
-                {/* Additional Metadata indicator on document */}
-                {viewMode === 'trustweave' && (
-                  <div className="absolute top-[90%] left-[8%] z-30 flex items-center space-x-1.5">
-                    <div className={`w-4.5 h-4.5 rounded-full ${scenario === 'pixel_forgery' ? 'bg-red-600' : 'bg-emerald-600'} text-white flex items-center justify-center font-mono font-bold text-[7px] shadow-xs`}>
-                      E3
-                    </div>
-                    <span className="text-[7px] font-mono bg-slate-900 text-slate-300 px-1 py-0.2 rounded border border-slate-800">
-                      {scenario === 'pixel_forgery' ? 'FONT_HASH: FAILED' : 'FONT_HASH: VERIFIED'}
+            {isUploadMode ? (
+              <div className="flex-1 bg-white border border-slate-250 rounded-xl p-5 flex flex-col justify-between space-y-4 shadow-sm overflow-y-auto">
+                <div className="space-y-2 border-b border-slate-100 pb-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2 font-mono">
+                      <Upload className="w-4 h-4 text-indigo-600" />
+                      <span>Upload Image or Document</span>
+                    </h4>
+                    <span className="text-[9px] bg-indigo-50 text-indigo-700 font-mono px-2 py-0.5 rounded font-bold border border-indigo-200">
+                      SARVAM AI DIGITIZATION
                     </span>
                   </div>
-                )}
+                  <p className="text-[10px] text-slate-500 leading-relaxed">
+                    Upload scanned documents or activity images (<strong>PNG, JPG, JPEG, WEBP, BMP, PDF</strong>). Sarvam AI Document Intelligence will automatically extract Markdown layout & structured JSON entities.
+                  </p>
+                </div>
 
-                {/* PDF HEADER */}
-                <div className="border-b border-slate-100 pb-3 relative">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <div className="text-[9px] font-mono text-slate-400 font-bold uppercase tracking-wider">STATE REGISTRY & PAYROLL CORP</div>
-                      <div className="text-sm font-black text-slate-800 mt-1 font-sans">
-                        {scenario === 'laundering' ? 'LAND TITLES DEPARTMENT' : 'APEX GLOBAL SOLUTIONS INC.'}
-                      </div>
+                {/* Dropzone Area */}
+                <form onSubmit={handleUpload} className="space-y-4 flex-1 flex flex-col justify-between">
+                  <label className="border-2 border-dashed border-indigo-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50/20 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all space-y-3 group">
+                    <input 
+                      type="file" 
+                      multiple 
+                      accept="image/png,image/jpeg,image/jpg,image/webp,image/bmp,application/pdf,.pdf,.txt,.csv"
+                      onChange={(e) => setSelectedFiles(Array.from(e.target.files))}
+                      className="hidden" 
+                    />
+                    <div className="w-12 h-12 rounded-full bg-indigo-100 group-hover:scale-110 text-indigo-600 flex items-center justify-center transition-all shadow-xs">
+                      <Upload className="w-6 h-6" />
                     </div>
-                    <div>
-                      <span className="text-[8px] font-mono bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-0.5 rounded font-bold">
-                        ID: #882-X
+                    <div className="space-y-1">
+                      <span className="text-xs font-bold text-slate-800 block">
+                        Click to select or drag & drop files
+                      </span>
+                      <span className="text-[10px] text-slate-500 block font-mono">
+                        Supported Formats: PNG, JPG, JPEG, WEBP, BMP, PDF, TXT
                       </span>
                     </div>
-                  </div>
-                </div>
+                  </label>
 
-                {/* PDF BODY */}
-                <div className="space-y-3 flex-1 justify-center flex flex-col py-2 relative">
-                  {scenario === 'laundering' ? (
-                    <div className="space-y-2 font-mono text-[10px]">
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">DOCUMENT TYPE:</span>
-                        <span className="text-slate-800 font-bold">LAND TITLE DEED</span>
-                      </div>
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">REGISTERED OWNER:</span>
-                        <span className={`font-bold ${viewMode === 'trustweave' ? 'text-amber-700 bg-amber-50 px-1 rounded border border-amber-100' : 'text-slate-800'}`}>
-                          Vikram K.
-                        </span>
-                      </div>
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">PROPERTY ID:</span>
-                        <span className="text-slate-800 font-bold">77-B</span>
-                      </div>
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">REGISTRATION DATE:</span>
-                        <span className="text-slate-800 font-bold">2023-05-10</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2 font-mono text-[10px]">
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">EMPLOYEE NAME:</span>
-                        <span className="text-slate-800 font-bold">Rohan S.</span>
-                      </div>
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">PAYROLL PERIOD:</span>
-                        <span className="text-slate-800 font-bold">April 2026</span>
-                      </div>
-                      <div className="flex justify-between border-b border-slate-100 pb-1.5">
-                        <span className="text-slate-400 font-medium">DISBURSEMENT BANK:</span>
-                        <span className="text-slate-800 font-bold">HDFC Bank A/C</span>
-                      </div>
+                  {/* Selected Files List */}
+                  {selectedFiles.length > 0 && (
+                    <div className="space-y-2 max-h-36 overflow-y-auto">
+                      <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider block">
+                        Selected File(s) ({selectedFiles.length}):
+                      </span>
+                      {selectedFiles.map((file, idx) => {
+                        const isImage = file.type.startsWith("image/") || /\.(png|jpe?g|webp|bmp)$/i.test(file.name);
+                        return (
+                          <div key={idx} className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                            <div className="flex items-center space-x-2.5 truncate">
+                              {isImage ? (
+                                <span className="p-1 bg-amber-100 text-amber-800 font-mono text-[9px] font-bold rounded">IMAGE</span>
+                              ) : (
+                                <span className="p-1 bg-indigo-100 text-indigo-800 font-mono text-[9px] font-bold rounded">DOC</span>
+                              )}
+                              <span className="font-semibold text-slate-800 truncate max-w-[180px]">{file.name}</span>
+                            </div>
+                            <span className="text-[9px] font-mono text-slate-400">
+                              {(file.size / 1024).toFixed(1)} KB
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
-                </div>
 
-                {/* PDF VALUES */}
-                <div className="py-2.5 border-t border-slate-100">
-                  {scenario === 'pixel_forgery' ? (
-                    <div className={`border rounded p-2 space-y-1.5 font-mono text-[10px] ${viewMode === 'trustweave' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-slate-50 border-slate-100 text-slate-800'}`}>
-                      <div className="flex justify-between text-slate-500">
-                        <span>BASE PAYOUT:</span>
-                        <span>Rs. 80,000.00</span>
+                  {/* Live Terminal Progress Logs */}
+                  {isUploading && (
+                    <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 font-mono text-[9.5px] text-emerald-400 space-y-1 max-h-36 overflow-y-auto shadow-inner">
+                      <div className="flex items-center space-x-2 text-indigo-400 font-bold border-b border-slate-800 pb-1 mb-1">
+                        <Activity className="w-3.5 h-3.5 animate-spin" />
+                        <span>SARVAM AI PROCESSING TERMINAL</span>
                       </div>
-                      <div className="flex justify-between font-bold">
-                        <span>NET AMOUNT PAID:</span>
-                        <span className={viewMode === 'trustweave' ? 'text-red-700 bg-red-100 px-1 rounded' : ''}>
-                          Rs. 95,000.00
-                        </span>
-                      </div>
-                    </div>
-                  ) : scenario === 'laundering' ? (
-                    <div className="bg-slate-50 border border-slate-100 rounded p-2 space-y-1.5 font-mono text-[10px] text-slate-800">
-                      <div className="flex justify-between text-slate-500">
-                        <span>VALUATION ASSESSMENT:</span>
-                        <span className="font-bold">Rs. 1,25,00,000/-</span>
-                      </div>
-                      <div className="flex justify-between text-emerald-700 font-bold">
-                        <span>REGISTRATION TAXES:</span>
-                        <span>PAID / CLEAR</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="bg-emerald-50/50 border border-emerald-100 rounded p-2 space-y-1.5 font-mono text-[10px] text-emerald-950">
-                      <div className="flex justify-between text-slate-500">
-                        <span>BASE PAYOUT:</span>
-                        <span>Rs. 70,000.00</span>
-                      </div>
-                      <div className="flex justify-between text-emerald-700 font-bold">
-                        <span>NET AMOUNT PAID:</span>
-                        <span>Rs. 85,000.00</span>
-                      </div>
+                      {uploadLogs.map((log, idx) => (
+                        <div key={idx} className="leading-tight break-all">
+                          <span className="text-slate-500 mr-1.5">&gt;</span>
+                          <span>{log}</span>
+                        </div>
+                      ))}
                     </div>
                   )}
-                </div>
 
-                {/* PDF FOOTER */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <div className="text-[8px] font-mono text-slate-450 leading-tight max-w-[70%]">
-                    CONFIDENTIAL // Local TrustWeave audit verified. On-premise secure payload.
-                  </div>
-                  <div className="w-12 h-12 rounded-full border-2 border-double border-slate-300 flex flex-col items-center justify-center rotate-12 text-[6px] font-mono text-slate-400 p-1 text-center bg-white">
-                    <Fingerprint className="w-3 h-3 mb-0.5 text-slate-350" />
-                    VERIFIED
-                  </div>
-                </div>
-
+                  {/* Action Submit */}
+                  <button 
+                    type="submit"
+                    disabled={selectedFiles.length === 0 || isUploading}
+                    className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-sans font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center space-x-2"
+                  >
+                    <Upload className="w-4 h-4" />
+                    <span>{isUploading ? "Digitizing with Sarvam AI..." : "Run Sarvam AI Digitization"}</span>
+                  </button>
+                </form>
               </div>
-            </div>
+            ) : (
+              /* PDF desk */
+              <div className="flex-1 bg-slate-200 border border-slate-300 rounded-xl overflow-auto p-4 flex items-start justify-center relative shadow-inner">
+                
+                <div 
+                  className="w-full max-w-[380px] bg-white border border-slate-300 rounded shadow-md relative transition-transform duration-200 aspect-[1/1.4] p-5 flex flex-col justify-between overflow-hidden"
+                  style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'top center' }}
+                >
+                  {/* Scanner visual laser scan line */}
+                  <div className="absolute inset-x-0 h-[1.5px] bg-indigo-500/30 shadow shadow-indigo-500/50 top-1/4 animate-[scan_7s_infinite_ease-in-out] pointer-events-none" />
 
-            {/* Metadata side-panel */}
+                  {/* OCR overlay blocks */}
+                  {ocrOverlay && (
+                    <div className="absolute inset-0 pointer-events-none z-10">
+                      {/* Header Block */}
+                      <div className="absolute top-[4%] left-[4%] w-[92%] h-[12%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
+                        <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: HEADER (99.2%)</span>
+                      </div>
+                      {/* Metadata Block */}
+                      <div className="absolute top-[20%] left-[4%] w-[92%] h-[30%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
+                        <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: METADATA (98.9%)</span>
+                      </div>
+                      {/* Financial Values Block */}
+                      <div className="absolute top-[52%] left-[4%] w-[92%] h-[20%] border border-dashed border-sky-400/30 bg-sky-400/5 rounded p-0.5 flex items-start justify-end">
+                        <span className="text-[6px] font-mono text-sky-600 bg-sky-50 px-1 py-0.2 rounded border border-sky-200 font-bold">OCR: METRICS (99.5%)</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* INTERACTIVE DOCUMENT ANOMALY HIGHLIGHTS (Feature 3) */}
+                  {anomalyHighlight && documentHighlights[scenario]?.map(highlight => {
+                    const isSelected = selectedAnomalyId === highlight.id;
+                    
+                    return (
+                      <div 
+                        key={highlight.id}
+                        onClick={() => handleAnomalyClick(highlight.id)}
+                        className={`absolute border-2 cursor-pointer z-20 group transition-all duration-300 ${
+                          highlight.status === 'suspicious' ? 'border-red-500 bg-red-50/15 hover:bg-red-50/25 animate-pulse' :
+                          highlight.status === 'uncertain' ? 'border-amber-500 bg-amber-50/15 hover:bg-amber-50/25' : 'border-emerald-500 bg-emerald-50/10 hover:bg-emerald-50/20'
+                        } ${isSelected ? 'ring-2 ring-indigo-500 border-solid shadow-md scale-[1.02]' : 'border-dashed'}`}
+                        style={{
+                          top: highlight.top,
+                          left: highlight.left,
+                          width: highlight.width,
+                          height: highlight.height
+                        }}
+                      >
+                        {/* Badge identifier */}
+                        <div className={`absolute -top-3 right-1 text-[6px] font-mono font-bold px-1 py-0.1 rounded uppercase text-white ${
+                          highlight.status === 'suspicious' ? 'bg-red-650' :
+                          highlight.status === 'uncertain' ? 'bg-amber-600' : 'bg-emerald-600'
+                        }`}>
+                          {highlight.type}
+                        </div>
+                        
+                        {/* Tooltip on hover */}
+                        <div className="absolute left-1/2 bottom-[105%] transform -translate-x-1/2 bg-slate-900 text-white text-[7px] font-mono rounded px-1.5 py-0.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow border border-slate-800">
+                          {highlight.label}
+                        </div>
+                      </div>
+                    );
+                  })}
+
+                  {/* Forensic Evidence Badges Overlay */}
+                  {evidenceOverlay && scenario === 'pixel_forgery' && (
+                    <>
+                      <div 
+                        onClick={() => handleAnomalyClick('net_amount')}
+                        className={`absolute top-[52%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
+                          selectedAnomalyId === 'net_amount' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-red-650'
+                        }`}
+                      >
+                        E1
+                      </div>
+                      <div 
+                        onClick={() => handleAnomalyClick('font_hash')}
+                        className={`absolute top-[88%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
+                          selectedAnomalyId === 'font_hash' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-amber-650'
+                        }`}
+                      >
+                        E3
+                      </div>
+                    </>
+                  )}
+                  {evidenceOverlay && scenario === 'laundering' && (
+                    <>
+                      <div 
+                        onClick={() => handleAnomalyClick('registered_owner')}
+                        className={`absolute top-[28%] left-[40%] z-30 w-5 h-5 rounded-full border border-white text-white flex items-center justify-center font-mono font-bold text-[8px] shadow-sm animate-bounce cursor-pointer ${
+                          selectedAnomalyId === 'registered_owner' ? 'bg-indigo-650 ring-2 ring-indigo-200' : 'bg-amber-650'
+                        }`}
+                      >
+                        E2
+                      </div>
+                    </>
+                  )}
+
+                  {/* Additional Metadata indicator on document */}
+                  {viewMode === 'trustweave' && (
+                    <div className="absolute top-[90%] left-[8%] z-30 flex items-center space-x-1.5">
+                      <div className={`w-4.5 h-4.5 rounded-full ${scenario === 'pixel_forgery' ? 'bg-red-600' : 'bg-emerald-600'} text-white flex items-center justify-center font-mono font-bold text-[7px] shadow-xs`}>
+                        E3
+                      </div>
+                      <span className="text-[7px] font-mono bg-slate-900 text-slate-300 px-1 py-0.2 rounded border border-slate-800">
+                        {scenario === 'pixel_forgery' ? 'FONT_HASH: FAILED' : 'FONT_HASH: VERIFIED'}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* PDF HEADER */}
+                  <div className="border-b border-slate-100 pb-3 relative">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <div className="text-[9px] font-mono text-slate-400 font-bold uppercase tracking-wider">STATE REGISTRY & PAYROLL CORP</div>
+                        <div className="text-sm font-black text-slate-800 mt-1 font-sans">
+                          {scenario === 'laundering' ? 'LAND TITLES DEPARTMENT' : 'APEX GLOBAL SOLUTIONS INC.'}
+                        </div>
+                      </div>
+                      <div>
+                        <span className="text-[8px] font-mono bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-0.5 rounded font-bold">
+                          ID: #882-X
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* PDF BODY */}
+                  <div className="space-y-3 flex-1 justify-center flex flex-col py-2 relative">
+                    {scenario === 'laundering' ? (
+                      <div className="space-y-2 font-mono text-[10px]">
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">DOCUMENT TYPE:</span>
+                          <span className="text-slate-800 font-bold">LAND TITLE DEED</span>
+                        </div>
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">REGISTERED OWNER:</span>
+                          <span className={`font-bold ${viewMode === 'trustweave' ? 'text-amber-700 bg-amber-50 px-1 rounded border border-amber-100' : 'text-slate-800'}`}>
+                            Vikram K.
+                          </span>
+                        </div>
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">PROPERTY ID:</span>
+                          <span className="text-slate-800 font-bold">77-B</span>
+                        </div>
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">REGISTRATION DATE:</span>
+                          <span className="text-slate-800 font-bold">2023-05-10</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 font-mono text-[10px]">
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">EMPLOYEE NAME:</span>
+                          <span className="text-slate-800 font-bold">Rohan S.</span>
+                        </div>
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">PAYROLL PERIOD:</span>
+                          <span className="text-slate-800 font-bold">April 2026</span>
+                        </div>
+                        <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                          <span className="text-slate-400 font-medium">DISBURSEMENT BANK:</span>
+                          <span className="text-slate-800 font-bold">HDFC Bank A/C</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* PDF VALUES */}
+                  <div className="py-2.5 border-t border-slate-100">
+                    {scenario === 'pixel_forgery' ? (
+                      <div className={`border rounded p-2 space-y-1.5 font-mono text-[10px] ${viewMode === 'trustweave' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-slate-50 border-slate-100 text-slate-800'}`}>
+                        <div className="flex justify-between text-slate-500">
+                          <span>BASE PAYOUT:</span>
+                          <span>Rs. 80,000.00</span>
+                        </div>
+                        <div className="flex justify-between font-bold">
+                          <span>NET AMOUNT PAID:</span>
+                          <span className={viewMode === 'trustweave' ? 'text-red-700 bg-red-100 px-1 rounded' : ''}>
+                            Rs. 95,000.00
+                          </span>
+                        </div>
+                      </div>
+                    ) : scenario === 'laundering' ? (
+                      <div className="bg-slate-50 border border-slate-100 rounded p-2 space-y-1.5 font-mono text-[10px] text-slate-800">
+                        <div className="flex justify-between text-slate-500">
+                          <span>VALUATION ASSESSMENT:</span>
+                          <span className="font-bold">Rs. 1,25,00,000/-</span>
+                        </div>
+                        <div className="flex justify-between text-emerald-700 font-bold">
+                          <span>REGISTRATION TAXES:</span>
+                          <span>PAID / CLEAR</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="bg-emerald-50/50 border border-emerald-100 rounded p-2 space-y-1.5 font-mono text-[10px] text-emerald-950">
+                        <div className="flex justify-between text-slate-500">
+                          <span>BASE PAYOUT:</span>
+                          <span>Rs. 70,000.00</span>
+                        </div>
+                        <div className="flex justify-between text-emerald-700 font-bold">
+                          <span>NET AMOUNT PAID:</span>
+                          <span>Rs. 85,000.00</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* PDF FOOTER */}
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div className="text-[8px] font-mono text-slate-450 leading-tight max-w-[70%]">
+                      CONFIDENTIAL // Local TrustWeave audit verified. On-premise secure payload.
+                    </div>
+                    <div className="w-12 h-12 rounded-full border-2 border-double border-slate-300 flex flex-col items-center justify-center rotate-12 text-[6px] font-mono text-slate-400 p-1 text-center bg-white">
+                      <Fingerprint className="w-3 h-3 mb-0.5 text-slate-350" />
+                      VERIFIED
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Metadata side-panel */}
             {showMetadata && (
               <div className="w-56 bg-slate-900 text-slate-200 border-l border-slate-800 p-4 font-mono text-[10px] space-y-4 flex-shrink-0 rounded-xl overflow-y-auto">
                 <div className="flex items-center space-x-1.5 text-slate-400 border-b border-slate-800 pb-2">
@@ -1552,7 +1875,6 @@ export default function App() {
                 </div>
               </div>
             )}
-          </div>
 
           {/* FORENSIC EVIDENCE REGISTER (Interactive Annotations Legend) */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
@@ -2806,6 +3128,60 @@ function getFallbackData(scenario) {
             region_1_header: "dfa428e52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
             region_2_metadata: "3f8e2be52baf5873ab6d5542021aa842079c2faec2b635825df1feb90c6a954de0b",
             region_3_core_values: "1b4f89a37759b3a40d7525990e14b682f86f7be82a91147276624ee74f67469e",
+            region_4_footer: "9a4b2ce52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b"
+          },
+          nodes: {
+            left_branch: "0x9d3e9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e",
+            right_branch: "0x4f2a9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e"
+          },
+          root: "0x8d3e9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e"
+        }
+      },
+      graph: { nodes: [], edges: [] }
+    };
+  }
+  if (scenario === 'aadhaar_forgery') {
+    return {
+      scenario: 'aadhaar_forgery',
+      status: 'TAMPERED',
+      flagged_reason: 'Layer 1 Aadhaar Forgery Alert! Digital image tampering and cryptographic QR code validation mismatch. The photo region has been altered, and the decompressed secure QR code digital signature check failed.',
+      broken_relations: [],
+      layer1_verification: {
+        match_percentage: 55.0,
+        status: 'FAILED',
+        details: 'Secure QR Code signature verification failed. ELA isolates 55% template matching on holder photo.',
+        merkle_tree: {
+          leaves: {
+            region_1_header: "dfa428e52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
+            region_2_metadata: "3f8e2be52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
+            region_3_core_values: "dfd8e52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
+            region_4_footer: "9a4b2ce52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b"
+          },
+          nodes: {
+            left_branch: "0x9d3e9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e",
+            right_branch: "0x4f2a9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e"
+          },
+          root: "0x8d3e9114f6b6b7a2d07525990e14b682f86f7be82a91147276624ee74f67469e"
+        }
+      },
+      graph: { nodes: [], edges: [] }
+    };
+  }
+  if (scenario === 'pan_forgery') {
+    return {
+      scenario: 'pan_forgery',
+      status: 'TAMPERED',
+      flagged_reason: 'Layer 1 PAN Forgery Alert! Document metadata, baseline font metrics and noise analysis reveal forgery. The signature region noise profile is inconsistent, and the PAN number format shows kerning shifts.',
+      broken_relations: [],
+      layer1_verification: {
+        match_percentage: 60.0,
+        status: 'FAILED',
+        details: 'Signature region noise profile mismatch. Font alignment shift of 1.2pt detected in holder name.',
+        merkle_tree: {
+          leaves: {
+            region_1_header: "dfa428e52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
+            region_2_metadata: "3f8e2be52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
+            region_3_core_values: "dfd8e52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b",
             region_4_footer: "9a4b2ce52baf5873ab6d5542021aa842079c2faec2b63582dd1feb90c6a954de0b"
           },
           nodes: {
